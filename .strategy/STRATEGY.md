@@ -3608,3 +3608,60 @@ went through device_bash, which is a separate path.
 - Retrospective-compression flag: still open, still its own
   separately approved pass. STRATEGY.md was 232,042 bytes before
   this entry.
+
+## Session log (continued) — Session 050, close
+
+- [2026-09-28, Session 050, close] Formal close via the session-close
+  skill. **L2 verdict: MET** (gate 4/4, then the dry-run skeleton with
+  every scope item, every prohibition enforced and tested, and no agent
+  commit). Verified at close with no git commands on Yehor's repo:
+  - origin `2bbac16` via ls-remote; the device's
+    `.git/refs/heads/main` read as a file gives the same hash;
+  - a fresh full clone matches the device copies on all 4 changed
+    files by sha256 (STRATEGY.md `6ed5ef59…`, config `d1ad096b…`,
+    outreach.py `1337b9e0…`, test_outreach.py `4da59050…`);
+  - patchward-landing still `ed0d53e`.
+  Full suite from the fresh clone: 598 passed / 4 skipped, 92.20%,
+  outreach 37/37.
+- **Drift found at close and explained:** the fresh clone collects
+  602 tests, the device folder 605. The 3 extra are
+  `tests/fixture_repo/tests/test_clean.py`, the nested fixture repo's
+  own tests, collected only where that nested checkout exists. So the
+  headline baseline (565 → 602) depends on the environment. This is
+  also the root cause of `__pycache__` appearing in the fixture on
+  every run. Fixing it changes the headline count, so it is Yehor's
+  call, raised as an open thread.
+- Close-out doc: `memory/SESSION_CLOSE_2026-09-28.md` (includes the
+  next-session opening prompt).
+
+## Calibration record (continued) — Session 050, close
+
+Claims checked at close: 10 (see the close-out gate table). 10
+CONFIRMED, 0 DRIFTED, 0 UNVERIFIED on claims the session made. One
+new fact surfaced (environment-dependent test collection); it
+explains the earlier 565-vs-564 gap rather than contradicting any
+recorded claim. Score: 10/10 = 1.0. Heuristic candidates, one session
+of evidence each, not promoted:
+- (a) When a long-down tool comes back, gate it with a write →
+  read-back → sha256 → delete probe before any product code.
+- (b) Read device git state as files and verify origin by clone,
+  rather than running git on the user's repo.
+- (c) Confirm a test-count baseline by collecting test IDs in two
+  environments before treating a number as canonical.
+
+## Open threads (continued) — Session 050, close
+
+- **Retrospective due, re-measured:** STRATEGY.md was 236,944 bytes
+  before this entry, against the 16,000-byte hot-file ceiling. Still a
+  separate, explicitly approved pass. Still gated on device_commit_files
+  holding up for a full session; it was not used in 050, so there is
+  no new evidence.
+- **Git permission:** Yehor to decide whether read-only git (status,
+  diff, log) on his local repos is acceptable for the agent. Until he
+  does, none.
+- **Next L2 candidates (Yehor picks):**
+  - (a) supervised-live-run design and approval checklist for mpfb2;
+  - (b) exclude `tests/fixture_repo` from collection (changes the
+    baseline);
+  - (c) landing facts page: name #398 and #399;
+  - (d) the retrospective pass.
