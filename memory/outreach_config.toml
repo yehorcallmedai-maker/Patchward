@@ -9,6 +9,6 @@ digest = "file"      # only "file" is accepted in Phase 1
 mode = "dry_run"     # only "dry_run" exists; there is no live mode yet
 
 [[repo]]
-owner = "makehumancommunity"   # confirm: owner inferred, not recorded in project memory
+owner = "makehumancommunity"   # verified 2026-09-28: upstream merged Patchward PRs #398, #399 (repomend/fix-bandit.*)
 name = "mpfb2"
 paused = false

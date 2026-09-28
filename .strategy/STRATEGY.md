@@ -3522,3 +3522,89 @@ for a second occurrence.
   not a change to any existing safety rule. Next session should put
   this to Yehor explicitly rather than either assuming it or ignoring
   it by defaulting to another open-ended wait.
+
+## Session log (continued) — Session 050, open + build
+
+- [2026-09-28, Session 050] Opened via session-strategy-synthesis.
+  **device_bash is back after four sessions down (047–050 open).**
+  Gate required by Yehor before any product code: write a throwaway
+  file, read it back, compare sha256, delete it. **Passed 4/4**
+  (sha256 `df53f2c1…`). The delete needed a session-scoped delete
+  permission, which Yehor approved. One working session is a data
+  point, not proof of reliability.
+- Built the **outreach-loop Phase 1, Session 1 dry-run skeleton**
+  against `memory/outreach_loop_design_2026-09-11.md` §4a. Yehor
+  reviewed it, ran the full suite on his machine, and committed and
+  pushed it as **`4b979e1`** (parent `1132597`): 3 files, 756
+  insertions — `src/patchward/outreach.py` (366 lines),
+  `tests/test_outreach.py` (376), `memory/outreach_config.toml` (14).
+  Verified on origin by content: fresh `git clone --depth 2`, sha256
+  of all three files matched the device copies (`1337b9e0…`,
+  `4da59050…`, `19b2d059…`), `i/lf` line endings, config parses.
+- What the skeleton does: STOP check is the first statement of
+  `run()`; config accepts only `weekly` / `file` / `dry_run` and
+  refuses unknown keys; shortlist-only targeting; the runner plans
+  and writes no live action; append-only stats (reuses `RunLog`);
+  file digest that only reads stats. Imports are allowlist-only
+  (stdlib + `patchward.run_log`). No network, Gmail, gh/git,
+  subprocess or send path.
+- Tests: 37 new. They include a STOP test where config loading is
+  patched to fail, a socket-disabled run, a before/after snapshot
+  proving the digest writes only its own file, and a
+  forbidden-token scan that checks it catches violations. A
+  **mutation check** (moving the STOP check after config load, on a
+  scratch copy) made the STOP test fail as it should. Full suite:
+  **602 passed / 3 skipped / 92.09%** on Yehor's machine (Windows,
+  Python 3.14.4) = 565 + 37. On the Linux device env: 601 / 4; the
+  extra skip needs `patchward-fixture`, which that env lacks.
+- Deviations from the design doc, accepted by Yehor: TOML config
+  instead of YAML (no new dependency, `uv.lock` untouched, matches
+  `patchward.toml`). Entry point is `python -m patchward.outreach
+  [run|digest]`, not a `cli.py` subcommand. No scheduler yet.
+- **mpfb2 owner settled from primary evidence, not inference.** A
+  clone of `makehumancommunity/mpfb2` shows maintainer Joel Palmius
+  merging #398 (`yehorcallmedai-maker/repomend/fix-bandit.B101-all`)
+  and #399 (`…/repomend/fix-bandit.loose-scripts`) on 2026-07-03.
+  These are the two Patchward security-fix PRs. The config comment
+  was updated to cite this after `4b979e1` (pending Yehor's commit).
+- Rule note, disclosed: the agent ran `git fetch` on Yehor's repo at
+  open (only tracking refs changed; origin hadn't moved) and
+  read-only `git status` / `git log` / `git show` / `git diff`
+  during the session. No commits, no pushes, no working-tree effect
+  from git. Origin checks going forward use `git ls-remote` or a
+  separate clone only.
+- Side effect found and cleaned: running pytest (agent's and
+  Yehor's) creates `__pycache__` inside `tests/fixture_repo`, which
+  marks that gitlink as modified. Cleared both times; only compiled
+  `.pyc` files.
+
+## Calibration record (continued) — Session 050, open
+
+Claims checked at open (two methods each): Patchward origin
+`1132597` (ls-remote + local HEAD) CONFIRMED; patchward-landing
+`ed0d53e` (ls-remote + local HEAD) CONFIRMED; STRATEGY.md 232,042
+bytes (`wc -c` + folder listing) CONFIRMED; test baseline 565/3
+CONFIRMED exactly on Yehor's machine (565 + 37 = 602/3); "device_bash
+down" **DRIFTED** — it works. Score: 4/5 = 0.8. The one drift was an
+external-state change, not a memory-recording failure. Compression
+gate: unchanged. It depends on `device_commit_files` holding up for
+a full session, and that tool was not used this session. Writes
+went through device_bash, which is a separate path.
+
+## Open threads (continued) — Session 050
+
+- **Next build step (Phase 1 is still dry-run only):** any real
+  external action — running the actual `patchward` pipeline against
+  mpfb2, opening a PR, or creating a Gmail draft — is a separate,
+  explicitly approved step. Not implied by this skeleton.
+- Undecided: a `cli.py` subcommand vs keeping `python -m`, and the
+  scheduler mechanism.
+- P2: the patchward-landing facts ledger says the two Patchward mpfb2
+  PRs "are not distinguished by any source". They now are: #398 and
+  #399. Updating the site copy is a separate landing-repo change.
+- P2: stop `__pycache__` appearing in `tests/fixture_repo` (e.g. an
+  ignore rule in the fixture repo, or `PYTHONDONTWRITEBYTECODE` in
+  the test config).
+- Retrospective-compression flag: still open, still its own
+  separately approved pass. STRATEGY.md was 232,042 bytes before
+  this entry.
