@@ -1,0 +1,14 @@
+# Outreach loop — Phase 1 shortlist.
+# Design: memory/outreach_loop_design_2026-09-11.md §4a (locked 2026-09-11).
+# This file is the ONLY way a repo enters outreach scope.
+# Kill switch: create memory/OUTREACH_STOP (any contents) to halt every run.
+
+[outreach]
+cadence = "weekly"   # only "weekly" is accepted in Phase 1
+digest = "file"      # only "file" is accepted in Phase 1
+mode = "dry_run"     # only "dry_run" exists; there is no live mode yet
+
+[[repo]]
+owner = "makehumancommunity"   # confirm: owner inferred, not recorded in project memory
+name = "mpfb2"
+paused = false
