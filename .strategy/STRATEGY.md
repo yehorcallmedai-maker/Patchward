@@ -3713,3 +3713,92 @@ of evidence each, not promoted:
 Claims checked: 6. CONFIRMED 6 (HEADs x2, byte count, outreach state,
 gate after re-grant, env-dependent baseline). Minor drift: fresh-clone
 split 600/2 vs prompt's 598/4; delete permission not persistent.
+
+## Session log (continued) — Session 051, close (2026-10-05)
+
+- **L2 met:** `memory/outreach_live_run_checklist_2026-10-05.md` on origin
+  at `39d14f2` (fresh clone, sha256 `48543741…`, 15,217 B). Guide model
+  verified it independently from its own clone.
+- **Stretch met, then corrected:** landing `45ed850` pushed and deployed
+  (`c63646bd.patchward-landing.pages.dev`); live /examples and /facts
+  verified to carry the #398/#399 entry. Before deploy, all 28 tracked
+  landing files on the device were sha256-identical to origin, so the
+  deploy matched the commit; wrangler's "uncommitted changes" warning came
+  from 3 untracked files only.
+- **Executor correction to guide:** Stage 2 is NOT local with current
+  code — `fix` auto-pushes and opens a draft PR on every verified fix;
+  `Patchward/.env` always loads; `scan` calls the LLM when a key is
+  present. Guards G1-G5 in the checklist address this. G1 (whitespace
+  GITHUB_TOKEN) is tested in a cloud clone only; **UNTESTED in Yehor's
+  PowerShell** — the next session's first act.
+- **Attribution of mpfb2 #398/#399 — corrected same day.** Merge
+  confirmed (merge commits `b180c313` / `768fd888`, Joel Palmius,
+  2026-07-03). PR head commits authored "Symbiote", signed off by Yehor.
+  Supporting Patchward lineage: RepoMend's fix-gen spec at `edebac0`
+  (2026-06-24) mandates `repomend/fix-<finding-id>`; PRs predate the
+  rename (`c27ea40`, 2026-07-07). Against pipeline output: suffixes
+  (`B101-all`, `loose-scripts`) are not finding IDs; commit bodies are
+  prose ("Replaces #396"). **Yehor's answer: mixed / unsure.** The
+  deployed 45ed850 wording ("Patchward security-fix PRs ... confirmed by
+  Yehor") therefore overclaimed. Corrected copy written this session
+  (facts.yaml sha256 `a1aa0d88…`, examples.astro `fe0e48aa…`): states the
+  branch convention, the Symbiote authorship and that pipeline provenance
+  is not recorded. Clean-room build from origin + identical edits: 8
+  pages, new wording on /examples and /facts, no "confirmed by Yehor".
+  Not committed, not deployed at time of writing.
+- **/facts staleness: RESOLVED, not a site fault.** Yehor's private-window
+  read showed the new entry; the stale copy was the fetch tool's cache.
+  Do not log "/facts stale since Session 047".
+- **Deploy hygiene (new rule):** deploy only from a clean `git status`.
+  The 3 untracked landing files: `Claude outputs/STRATEGY_pending_
+  Session048_close_2026-09-12.md` is a byte-exact prefix of current
+  Patchward STRATEGY.md (fully superseded); the two `memory/DRAFT-*`
+  files differ from their tracked ROLLBACK twins, so archive (move out of
+  the repo), don't delete.
+
+## Calibration record (continued) — Session 051, close
+
+Claims checked at close: 8. CONFIRMED 7 (Patchward 39d14f2 by content;
+landing 45ed850 by content; deploy == commit; live /examples; live /facts
+via private window; merge of #398/#399; checklist content). DRIFTED 1
+— this session's own 45ed850 attribution wording, corrected by Yehor's
+answer. Lesson (1st occurrence, not yet a heuristic): a public
+attribution needs the author field checked BEFORE publishing, not after.
+
+## Open threads (continued) — Session 051, close
+
+- P0 next session: Stage 1 preflight per the checklist; stop on any wrong
+  guard line. No scan before all preflight lines are right.
+- P1: compression pass still its own session; device_commit_files still
+  unused (no new evidence). STRATEGY.md now well past 240 KB.
+- P2: fixture-collection / pycache decision (baseline-changing) — open.
+
+## Session log (continued) — Session 051, close addendum: live-site audit
+
+- Method: real Chrome tab on patchward.dev (fetch with cache:no-store),
+  every page's visible text hashed and compared to a clean build of
+  landing `21f7c6f` (jsdom, same normalisation). **8/8 pages identical**;
+  every response `cf-cache-status: DYNAMIC` (no edge caching). The
+  WebFetch subagent's "old /examples" report was its own cache — second
+  occurrence today. Cloud-container curl gets 403 from the egress proxy.
+  Rule for the next close: verify the live site in a real browser, not
+  WebFetch.
+- Deploy `31665de5` (from clean tree, no dirty warning) = commit 21f7c6f.
+- Outbound links checked on GitHub itself: mpfb2 #398 Merged, #399 Merged
+  (joepal1976 merged 768fd88); checkdmarc #261 Closed ("Closed with
+  unmerged commits") — matches the site's "closed — superseded";
+  Patchward repo public.
+- Site defects found (not fixed; next landing session, Yehor's call):
+  1. /examples still has a "what you get in a pilot" section and a
+     "Request a pilot →" mailto CTA, contradicting the 2026-09-11
+     free/self-hosted decision (ed0d53e dropped the CTA elsewhere).
+  2. "Five scanners" (home, /how-it-works) listing eslint: code runs 7
+     runners; on a Python repo ESLint and npm audit skip (no
+     package.json), OSV-Scanner runs if installed but is not named;
+     Trivy/OSV are optional (skip if not on PATH). The scanner-list fact
+     has been inaccurate since it was written (2026-08-11).
+  3. test-count "565 passed, 3 skipped" and coverage "91.20%" (verified
+     2026-08-08) are stale vs 602/3, 92.09% (Session 050, Yehor's
+     machine) — the site's own /facts says an old number is a bug.
+  4. /verification renders "no sales process.. See" (double period:
+     template adds "." after a fact value that already ends in one).
