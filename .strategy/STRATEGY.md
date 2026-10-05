@@ -3665,3 +3665,51 @@ of evidence each, not promoted:
     baseline);
   - (c) landing facts page: name #398 and #399;
   - (d) the retrospective pass.
+
+## Session log (continued) — Session 051, open + build (2026-10-05)
+
+- Open verified fresh: Patchward origin `4d31716` (ls-remote + depth-5
+  clone `git show --stat`, parent `2bbac16`; local refs read as files);
+  patchward-landing `ed0d53e` (ls-remote + local refs). STRATEGY.md
+  239,866 B before this entry (device `wc -c` + clone `wc -c`, sha256
+  match). Outreach files on device sha256-identical to origin.
+- device_bash gate: write / read-back / sha256 OK; first delete FAILED
+  ("Operation not permitted") because delete permission is per-session;
+  re-granted by Yehor, delete then confirmed. Gate 4/4 after re-grant.
+- Test baseline, fresh clone in the cloud container: 600 passed /
+  2 skipped (602 collected), not the 598/4 quoted in the open prompt.
+  Both skips are `patchward-fixture not available`. Baseline split is
+  environment-specific; any quoted figure must name its environment.
+- L2 chosen by Yehor (with guide model): (a) supervised live-run design.
+  Delivered `memory/outreach_live_run_checklist_2026-10-05.md` (15,217 B,
+  sha256 `48543741…79f`). No external action, no pipeline run.
+- Code facts found while designing (all at `4d31716`): `patchward fix`
+  auto-pushes and opens a draft PR on every verified fix, with no
+  opt-out flag, to the config's `[github]` target; `load_dotenv()` finds
+  `Patchward/.env` from config.py's location regardless of cwd, and that
+  .env holds non-empty ANTHROPIC_API_KEY and GITHUB_TOKEN; `scan` calls
+  the Anthropic API for triage when a key is present; `fix` has no
+  per-run finding cap; test-path filter misses singular `test/` (mpfb2's
+  layout); semgrep runs without `--metrics=off`. Checklist guards G1-G5
+  address each; whitespace-GITHUB_TOKEN guard tested in a cloud clone,
+  not yet on Yehor's Windows shell.
+- mpfb2 #398/#399 merge confirmed from git, not just existence: merge
+  commits `b180c313` / `768fd888` by Joel Palmius 2026-07-03, ancestors
+  of master. 10 merges from `yehorcallmedai-maker/*` on master in total
+  (the old ledger said nine). PR-head commit author field reads
+  "Symbiote"; Patchward attribution rests on the `repomend/` branch
+  prefix plus Yehor's confirmation.
+- Stretch (c) done, uncommitted: landing `src/data/facts.yaml`
+  (`example-prs-patchward`, sha256 `010d74b7…`) and
+  `src/pages/examples.astro` (sha256 `14c677b9…`; heading, two PR links,
+  attribution paragraph — needed, or the page would contradict the new
+  ledger entry). Clean-room build in the cloud from origin + identical
+  edits (same sha256): 8 pages, links present, no stale wording left.
+  Not built on device (node_modules carry Windows-native bindings). Not
+  committed, not deployed (H32).
+
+## Calibration record (continued) — Session 051, open
+
+Claims checked: 6. CONFIRMED 6 (HEADs x2, byte count, outreach state,
+gate after re-grant, env-dependent baseline). Minor drift: fresh-clone
+split 600/2 vs prompt's 598/4; delete permission not persistent.
