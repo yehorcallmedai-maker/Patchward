@@ -41,7 +41,7 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 
-_VERSION = "0.1.0"
+_VERSION = "0.1.1"
 
 
 def _version_callback(value: bool) -> None:
