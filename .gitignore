@@ -25,3 +25,9 @@ webhook-reqs.txt
 
 # Sensitive/legal deliverables — never commit (repo has no tracked PDFs)
 *.pdf
+
+# Working notes stay on the maintainer's machine
+memory/*
+!memory/outreach_config.toml
+.strategy/
+reports/
