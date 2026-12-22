@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "patchward"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local-first multi-repo security agent"
 requires-python = ">=3.12"
 license = "MIT"
@@ -15,7 +15,10 @@ dependencies = [
     "opentelemetry-sdk>=1.24",
     "opentelemetry-exporter-otlp-proto-http>=1.24",
     "python-dotenv>=1.0",
-    "anthropic>=0.40",
+    "anthropic>=0.40,<1",
+    # Imported directly by pr_publisher.py. It used to arrive only through
+    # anthropic, which now depends on httpx2 instead, so a clean install crashed.
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
@@ -53,6 +56,11 @@ markers = [
     "red_team: Red-team injection tests. 100% pass required for Phase 3 gate.",
     "asyncio: async test (pytest-asyncio)",
 ]
+
+[tool.hatch.build.targets.sdist]
+# Allow-list: without it the source package ships every tracked file,
+# including working notes.
+only-include = ["src", "tests", "docs/user_guide.md", "patchward.toml.example"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/patchward"]
